@@ -19,6 +19,18 @@ I installed miniconda3 to my home/ntlin/ (aka ~/) directory, running through the
 
 I used `conda info` to learn that my Conda is version 26.9.3, my Python is version 3.14.8.final.0, and the distribution I used was Miniconda3 py314_26.9.3-0 (sh, linux-64). The next day, I updated Conda to 26.9.4 with `conda self update`.
 
+From here on out, I will be making new conda environments for each major software package I will be using. We don't want to put heavy packages in the same environment because updating one may break the dependencies for another, and the packages may be automatically downgraded to previous versions to align dependencies if installed together.
+- ncbi_datasets will have ncbi-datasets-cli (downloading from NCBI). It was installed differently below, but can be set up with `conda create -n ncbi_datasets -c conda-forge ncbi-datasets-cli=18.41.0`
+- qc_env will have fastqc (reads QC), fastp (Illumina trimming), and fastplong (Nanopore trimming), set up with `conda create -n qc_env -c conda-forge -c bioconda fastp=1.4.0 fastplong=0.7.1 fastqc=0.13.0`
+- spades_env will have spades (Illumina assembler), set up with `conda create -n spades_env -c conda-forge -c bioconda spades=4.3.0`
+- hifiasm_env will have hifiasm (Nanopore assembler), set up with `conda create -n hifiasm_env -c conda-forge -c bioconda hifiasm=0.25.0`
+- busco_env will have busco (assembly and annotation QC), set up with `conda create -n busco_env -c conda-forge -c bioconda busco=6.1.0`
+- orthofinder_env will have orthofinder (gene family identifier), set up with `conda create -n orthofinder_env -c conda-forge -c bioconda orthofinder=3.2`
+- captus_env will have captus (gene extraction), set up with `conda create -n captus_env -c conda-forge -c bioconda captus=1.6.6` 
+I can use the `conda run -n [command] [env_name] [arguments]` command to work between these environments 
+
+I will use Multi-CSAR for scaffolding contigs of both Illumina and Nanopore assemblies to a reference, but I think that can be used with a web server. 
+
 ## Genomes from NCBI ## 
 
 ### Downloading genomes from NCBI ###
