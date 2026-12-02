@@ -15,7 +15,7 @@ I also added a folder, info/, for background information. Into this folder I pla
 ### Setting up Conda ###
 The Conda package and environment manager is used to download many of the packages we will need. 
 
-I installed miniconda3 to my home/ntlin/ (aka ~/) directory, running through the installer and choosing to initialize Conda automatically (this is very important in order to make the conda command available after the installation!!), with `bash Miniconda3-latest-Linux-x86_64.sh`. After reopening the terminal or using the refresh command `source ~/.bashrc`, the `conda` command is now available! I used `conda config --auto_activate_base false` to make it so that I don't automatically go into the base environment on startup.
+I installed miniconda3 to my home/ntlin/ (aka ~/) directory, running through the installer and choosing to initialize Conda automatically (this is very important in order to make the conda command available after the installation!!), with `curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh` then `bash Miniconda3-latest-Linux-x86_64.sh`. After reopening the terminal or using the refresh command `source ~/.bashrc`, the `conda` command is now available! I used `conda config --auto_activate_base false` to make it so that I don't automatically go into the base environment on startup.
 
 I used `conda info` to learn that my Conda is version 26.9.3, my Python is version 3.14.8.final.0, and the distribution I used was Miniconda3 py314_26.9.3-0 (sh, linux-64). The next day, I updated Conda to 26.9.4 with `conda self update`.
 
