@@ -84,6 +84,8 @@ First, I compiled all of the CDS for assemblies with annotations into a new fold
 		- Genome annotations will have more observations of duplicates than genome assemblies due to differences in hmmsearch, rather than for any biological reason (https://mendle.org/blog/busco-completeness-myths-debunked-part-5). Additionally, annotation vs assembly modes use different references to define full-length genes, so there will be inherent differences in the frequency of fragmented BUSCO genes also not due to any biological reason (https://mendle.org/blog/busco-completeness-myths-debunked-part-6). These technical biases make it so that we can't compare the number of complete vs duplicated vs fragmented BUSCO genes between assembly and annotation modes.
 		- This blog also has some posts on functional annotation pitfalls that will be useful later (https://mendle.org/blog/functional-genome-annotation-dos-and-donts-part-2).
 
+# Running BUSCO on these
+In the data/ folder, I first created a busco/ directory. After that, using a new screen and in the ncbi-annotated-cds/ folder and (busco_env) environment, I used a one liner to run BUSCO on annotated coding sequences with 20 cores: `for annotation in *_cds_from_genomic.fna; do assembly_name="${annotation%_cds_from_genomic.fna}"; busco -i "${annotation}" -l acari -m genome -c 20 --download_path ../busco/busco_downloads -o "../busco/busco-${assembly_name}-acari"; done`
 
 ## My own sequencing ##
 ### Setup ###
