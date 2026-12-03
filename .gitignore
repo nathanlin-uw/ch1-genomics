@@ -24,6 +24,9 @@ data/illumina-sequencing/trimmed-reads/*
 !data/nanopore-sequencing/
 data/nanopore-sequencing/*
 
+!data/busco/
+data/busco/*
+
 # Blanket statement to keep all README.md files in order to preserve folder structure 
 # **/ is needed for READMEs at any depth 
 !**/README.md
