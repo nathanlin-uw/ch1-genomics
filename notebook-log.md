@@ -86,8 +86,9 @@ First, I compiled all of the CDS for assemblies with annotations into a new fold
 		- This blog also has some posts on functional annotation pitfalls that will be useful later (https://mendle.org/blog/functional-genome-annotation-dos-and-donts-part-2).
 
 ### Running BUSCO on these ###
-In the data/ folder, I first created a busco/ directory. After that, using a new screen and in the ncbi-annotated-proteins/ folder and (busco_env) environment, I used a one liner to run BUSCO on annotated proteins with 20 cores: `for annotation in *_protein.faa; do assembly_name="${annotation%_protein.faa}"; busco -i "${annotation}" -l acari -m protein -c 20 --download_path ../busco/busco-downloads -o "../busco/busco-protein-${assembly_name}-acari"; done`
-If I want to do the genomes and compare them, I'd be making a separate array of the corresponding assembly genome names to run BUSCO on... in a new folder with those genomes it'd be `for genome in *_genomic.fna; do assembly_name="${genome%_*}"; busco -i "{genome}" -l acari -m genome -c 20 --download_path ../busco/busco-downloads -o "../busco/busco-genome-${assembly_name}-acari"; done`
+In the data/ folder (I changed this to analyses/ later), I first created a busco/ directory. After that, using a new screen and in the ncbi-annotated-proteins/ folder and (busco_env) environment, I used a one liner to run BUSCO on annotated proteins with 20 cores: `for annotation in *_protein.faa; do assembly_name="${annotation%_protein.faa}"; busco -i "${annotation}" -l acari -m protein -c 20 --download_path ../../analyses/busco/busco-downloads -o "../../analyses/busco/busco-protein-${assembly_name}-acari"; done`
+
+If I want to do the genomes and compare them, I'd be making a separate array of the corresponding assembly genome names to run BUSCO on... in a new folder with those genomes it'd be `for genome in *_genomic.fna; do assembly_name="${genome%_*}"; busco -i "{genome}" -l acari -m genome -c 20 --download_path ../../analyses/busco/busco-downloads -o "../../analyses/busco/busco-genome-${assembly_name}-acari"; done`
 
 BUSCO ran with the Acari odb12.2 lineage.
 

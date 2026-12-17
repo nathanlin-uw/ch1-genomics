@@ -24,8 +24,18 @@ data/illumina-sequencing/trimmed-reads/*
 !data/nanopore-sequencing/
 data/nanopore-sequencing/*
 
-!data/busco/
-data/busco/*
+# Don't include the folder for analyses run files and outputs
+analyses/*
+
+# Unignoring and reignoring to keep the READMEs
+!analyses/busco/
+analyses/busco/*
+
+!analyses/fastqc/
+analyses/fastqc/*
+
+!analyses/psauron/
+analyses/psauron/*
 
 # Blanket statement to keep all README.md files in order to preserve folder structure 
 # **/ is needed for READMEs at any depth 
