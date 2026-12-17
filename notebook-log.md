@@ -1,5 +1,6 @@
 This is the notebook log for chapter 1, the genomics portion, of my Master's thesis.
 
+## Basic Setup ##
 ### Setting up this GitHub Repo ###
 I first created this repository on the GitHub website, initializing it with a README and the MIT license. 
 
@@ -70,7 +71,7 @@ The second time, with the inclusion of the legacy assemblies, I had 24/24 annota
 
 First, I compiled all of the CDS for assemblies with annotations into a new folder called ncbi-annotated-cds/. In data/ncbi-genomes/, I used the command `shopt -s globstar nullglob; for item in ./**; do if [[ "${item: -20}" = "cds_from_genomic.fna" ]]; then echo "${item}"; cp "${item}" ../ncbi-annotated-cds/; fi; done` to iterate through each file in its subdirectories and copy every file ending in cds_from_genomic.fna into ncbi-annotated-cds/. I then did the same thing for protein sequences with `shopt -s globstar nullglob; for item in ./**; do if [[ "${item: -11}" = "protein.faa" ]]; then echo "${item}"; cp "${item}" ../ncbi-annotated-proteins/; fi; done`. I verified that there were 24 annotations matching what's available on NCBI (as of Nov 23rd 2026).
 
-# Determining annotation quality notes (it's a lot, but tl;dr I will use BUSCO and PSAURON) #
+### Determining annotation quality notes (it's a lot, but tl;dr I will use BUSCO and PSAURON) ###
 	- This genome annotation tutorial provided useful background information and suggested the quality assessment tools compleasm and PSAURON.
 	- The package compleasm was released in 2023 and reimplements BUSCO with Miniprot, supposedly making it faster and reducing underestimation of completeness (https://doi.org/10.1093/bioinformatics/btad595, https://github.com/huangnengCSU/compleasm/tree/main).
 	- One more package, PSAURON, was released in 2025 and uses a machine learning model, trained on a reference set of coding sequences from 1090 eukaryotic NCBI RefSeq genomes, to evaluate whether regions in an annotation designated as coding sequences are likely to be actual protein-coding sequences (https://doi.org/10.1093/nargab/lqae189, https://github.com/salzberg-lab/PSAURON). This package reports a percentage of all annotated protein sequences "positively assessed" by PSAURON, and the authors describe it as a score of annotation accuracy confidence.
@@ -84,7 +85,7 @@ First, I compiled all of the CDS for assemblies with annotations into a new fold
 		- Genome annotations will have more observations of duplicates than genome assemblies due to differences in hmmsearch, rather than for any biological reason (https://mendle.org/blog/busco-completeness-myths-debunked-part-5). Additionally, annotation vs assembly modes use different references to define full-length genes, so there will be inherent differences in the frequency of fragmented BUSCO genes also not due to any biological reason (https://mendle.org/blog/busco-completeness-myths-debunked-part-6). These technical biases make it so that we can't compare the number of complete vs duplicated vs fragmented BUSCO genes between assembly and annotation modes.
 		- This blog also has some posts on functional annotation pitfalls that will be useful later (https://mendle.org/blog/functional-genome-annotation-dos-and-donts-part-2).
 
-# Running BUSCO on these
+### Running BUSCO on these ###
 In the data/ folder, I first created a busco/ directory. After that, using a new screen and in the ncbi-annotated-proteins/ folder and (busco_env) environment, I used a one liner to run BUSCO on annotated proteins with 20 cores: `for annotation in *_protein.faa; do assembly_name="${annotation%_protein.faa}"; busco -i "${annotation}" -l acari -m protein -c 20 --download_path ../busco/busco-downloads -o "../busco/busco-protein-${assembly_name}-acari"; done`
 If I want to do the genomes and compare them, I'd be making a separate array of the corresponding assembly genome names to run BUSCO on... in a new folder with those genomes it'd be `for genome in *_genomic.fna; do assembly_name="${genome%_*}"; busco -i "{genome}" -l acari -m genome -c 20 --download_path ../busco/busco-downloads -o "../busco/busco-genome-${assembly_name}-acari"; done`
 
@@ -99,5 +100,4 @@ The UWBC deposited the reads into my advisor's ResearchDrive, and for each sampl
 
 The sequencing technology and facility were the same, so I created a combined reads version for each sample in a separate folder, combined-reads/, combining the files for each sample using the command `cat run1/sample1_R1.fastq.gz run2/sample1_R1.fastq.gz run3/sample1_R1.fastq.gz > combined-reads/sample1_taxon1_R1.fastq.gz` and making sure to keep the R1/R2 directions separate. I wrote a script to do this: `02-combining-round-1-illumina-reads.sh`, which takes no arguments and creates the combined-reads/ folder in the directory with all of the sequencing runs (where it should be run). I wanted to verify that there would be no issues with concatenating the files by peeking into each and making sure that the read order was the same for each direction and the number of reads was also the same. I was able to peek at the first five read headers for each file using `zcat file | head -n 20 | grep @` (each read is 4 lines), but for the last five headers and total read count, I would have had to process the entire huge file with `wc` and `tail`, so I will just have to trust that it lines up correctly. 
 
-Once the script finished running, I copied the combined-reads/ folder over to my "work server" with the `scp -r {directory} {destination}` command.
- 
+Once the script finished running, I copied the combined-reads/ folder over to the data/illumina-sequencing/raw-reads/ folder in this repo, renaming the folder to combined-reads-M011976/ with `mv`. The combined sequences took a total of 596G of storage space. I renamed and compiled the accompanying multiqc_report.html file for each sequencing run into seq-reports-M011976/, which I also placed in data/illumina-sequencing/raw-reads/. 
