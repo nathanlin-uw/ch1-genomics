@@ -23,9 +23,10 @@ I used `conda info` to learn that my Conda is version 26.9.3, my Python is versi
 From here on out, I will be making new conda environments for each major software package I will be using. We don't want to put heavy packages in the same environment because updating one may break the dependencies for another, and the packages may be automatically downgraded to previous versions to align dependencies if installed together.
 - ncbi_datasets will have ncbi-datasets-cli (downloading from NCBI). It was installed differently below, but can be set up with `conda create -n ncbi_datasets -c conda-forge ncbi-datasets-cli=18.41.0`
 - qc_env will have fastqc (reads QC), fastp (Illumina trimming), and fastplong (Nanopore trimming), set up with `conda create -n qc_env -c conda-forge -c bioconda fastp=1.4.0 fastplong=0.7.1 fastqc=0.13.0`
-- spades_env will have spades (Illumina assembler), set up with `conda create -n spades_env -c conda-forge -c bioconda spades=4.3.0`
+- megahit_env will have megahit (Illumina assembler), set up with `conda create -n spades_env -c conda-forge -c bioconda megahit=1.2.9`
 - hifiasm_env will have hifiasm (Nanopore assembler), set up with `conda create -n hifiasm_env -c conda-forge -c bioconda hifiasm=0.25.0`
 - busco_env will have busco (assembly and annotation QC), set up with `conda create -n busco_env -c conda-forge -c bioconda busco=6.1.0`
+- psauron_env will have psauron (another form of annotation QC), set up with `conda create -n psauron_env -c conda-forge -c bioconda psauron=1.1.3`
 - orthofinder_env will have orthofinder (gene family identifier), set up with `conda create -n orthofinder_env -c conda-forge -c bioconda orthofinder=3.2`
 - captus_env will have captus (gene extraction), set up with `conda create -n captus_env -c conda-forge -c bioconda captus=1.6.6` 
 I can use the `conda run -n [command] [env_name] [arguments]` command to work between these environments 
@@ -90,7 +91,15 @@ In the data/ folder (I changed this to analyses/ later), I first created a busco
 
 If I want to do the genomes and compare them, I'd be making a separate array of the corresponding assembly genome names to run BUSCO on... in a new folder with those genomes it'd be `for genome in *_genomic.fna; do assembly_name="${genome%_*}"; busco -i "{genome}" -l acari -m genome -c 20 --download_path ../../analyses/busco/busco-downloads -o "../../analyses/busco/busco-genome-${assembly_name}-acari"; done`
 
-BUSCO ran with the Acari odb12.2 lineage.
+BUSCO ran with the Acari odb12.2 lineage, and used hmmsearch version 3.4.
+
+To plot a figure of BUSCO results, I compiled the short summary JSON files for each run in a new folder, ncbi-annotations-busco-summary-jsons/, with the command (run in the busco/ folder) `for busco_run in busco-protein-*; do cp "${busco_run}/short_summary.specific.acari_odb12.2.${busco_run}.json" ncbi-annotations-busco-summary-jsons/; done`, then ran (in the busco/ folder, with the Conda environment busco_env active) `busco --plot ncbi-annotations-busco-summary-jsons/`. This created 3 pages of plots (see https://busco.ezlab.org/busco_userguide.html#plot) in the ncbi-annotations-busco-summary-jsons/ folder, and I renamed and moved those to a new folder I created in the repo home, figures/. I will keep the figures/ folder and its contents available on GitHub, just like the info/ folder.
+
+### PSAURON ###
+I will be using PSAURON version 1.1.3 to evaluate the quality of these annotations as well (see above for Conda installation). Supposedly, it looks at the coding sequences of our assembly and uses a model trained on over a thousand other published plant and animal assemblies to predict how likely the identified coding sequences are to actually belong to a protein-coding region. 
+
+The `psauron` command takes a single coding sequence file and outputs a csv. In the ncbi-annotated-cds/ folder and with the psauron_env Conda environment active, I ran the command `for filename in *.fna; do assembly_name="${filename%_cds_from_genomic.fna}"; psauron -i "${filename}" -o "../../analyses/psauron/${assembly_name}_psauron.csv"; done`. For one run with ~35000 CDS sequences, it took around 12 minutes, and I believe it used 15 cores? with <3G RAM?
+
 
 ## My own sequencing ##
 ### Setup ###
@@ -103,4 +112,3 @@ The sequencing technology and facility were the same, so I created a combined re
 
 Once the script finished running, I copied the combined-reads/ folder over to my "work server" with the `scp -r [directory] [destination]` command, placing it in the data/illumina-sequencing/raw-reads/ folder of this repo, and renaming the folder to combined-reads-M011976/ in the process. The combined sequences took a total of 596G of storage space. I also renamed and compiled the accompanying multiqc_report.html file for each sequencing run into seq-reports-M011976/, which I scp'ed as well into the work server's data/illumina-sequencing/raw-reads/ folder. 
 
-To plot a figure of BUSCO results, I compiled the short summary JSON files for each run in a new folder, ncbi-annotations-busco-summary-jsons/, with the command (run in the busco/ folder) `for busco_run in busco-protein-*; do cp "${busco_run}/short_summary.specific.acari_odb12.2.${busco_run}.json" ncbi-annotations-busco-summary-jsons/; done`, then ran (in the busco/ folder, with the Conda environment busco_env active) `busco --plot ncbi-annotations-busco-summary-jsons/`. This created 3 pages of plots (see https://busco.ezlab.org/busco_userguide.html#plot) in the ncbi-annotations-busco-summary-jsons/ folder, and I renamed and moved those to a new folder I created in the repo home, figures/. I will keep the figures/ folder and its contents available on GitHub, just like the info/ folder.
