@@ -116,3 +116,5 @@ The sequencing technology and facility were the same, so I created a combined re
 
 Once the script finished running, I copied the combined-reads/ folder over to my "work server" with the `scp -r [directory] [destination]` command, placing it in the data/illumina-sequencing/raw-reads/ folder of this repo, and renaming the folder to combined-reads-M011976/ in the process. The combined sequences took a total of 596G of storage space. I also renamed and compiled the accompanying multiqc_report.html file for each sequencing run into seq-reports-M011976/, which I scp'ed as well into the work server's data/illumina-sequencing/raw-reads/ folder. 
 
+### Trimming (Round 1) ###
+In the Conda environment qc_env, 
