@@ -100,6 +100,10 @@ I will be using PSAURON version 1.1.3 to evaluate the quality of these annotatio
 
 The `psauron` command takes a single coding sequence file and outputs a csv. In the ncbi-annotated-cds/ folder and with the psauron_env Conda environment active, I ran the command `for filename in *.fna; do assembly_name="${filename%_cds_from_genomic.fna}"; psauron -i "${filename}" -o "../../analyses/psauron/${assembly_name}_psauron.csv"; done`. For one run with ~35000 CDS sequences, it took around 12 minutes, and I believe it used 15 cores? with <3G RAM?
 
+### QC Results ###
+A summary of results from BUSCO and PSAURON can be found in info/ncbi-annotations-busco-psauron-results-20261226.pdf. Notably, several annotations by Jia et al. (De. silvarum, Ha. longicornis, Hy. asiaticum, and Rh. sanguineus) had BUSCO completeness scores of 50-60%. All of the legacy NCBI RefSeq annotations, as well as the Kostarnoy De. reticulatus and Wang Ha. longicornis ones, had completeness scores > 98%, while the rest of the annotations had completeness scores between 70% and 90%. The Meiring Rh. microplus and de Araujo Ix. pacificus annotations had PSAURON scores of 76.5 and 80.7, respectively, the Chou Am. americanum, Liu Am. variegatum, Jia Hy. asiaticum, de Araujo Ix. persulcatus, de Araujo Ix. ricinus, and Meiring Rh. appendiculatus had PSAURON scores of ~85, and aside from the Jia Ha. longicornis annotation with a score of 90.5, the rest of the annotations had scores of 93 or greater.
+
+Because I intend to use these annotations in OrthoFinder to generate orthogroups acting as loci for Captus, which will extract matches from unannotated genomes, my goal is to create as comprehensive of an initial gene set as possible, and thus I will still use all of these annotations, regardless of BUSCO and PSAURON scores. These assessments are still useful in highlighting potential areas for further verification and investigation if issues arise in subsequent analyses.
 
 ## My own sequencing ##
 ### Setup ###
