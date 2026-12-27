@@ -23,7 +23,7 @@ I used `conda info` to learn that my Conda is version 26.9.3, my Python is versi
 From here on out, I will be making new conda environments for each major software package I will be using. We don't want to put heavy packages in the same environment because updating one may break the dependencies for another, and the packages may be automatically downgraded to previous versions to align dependencies if installed together.
 - ncbi_datasets will have ncbi-datasets-cli (downloading from NCBI). It was installed differently below, but can be set up with `conda create -n ncbi_datasets -c conda-forge ncbi-datasets-cli=18.41.0`
 - qc_env will have fastqc (reads QC), fastp (Illumina trimming), and fastplong (Nanopore trimming), set up with `conda create -n qc_env -c conda-forge -c bioconda fastp=1.4.0 fastplong=0.7.1 fastqc=0.13.0`
-- megahit_env will have megahit (Illumina assembler), set up with `conda create -n spades_env -c conda-forge -c bioconda megahit=1.2.9`
+- megahit_env will have megahit (Illumina assembler), set up with `conda create -n megahit_env -c conda-forge -c bioconda megahit=1.2.9`
 - hifiasm_env will have hifiasm (Nanopore assembler), set up with `conda create -n hifiasm_env -c conda-forge -c bioconda hifiasm=0.25.0`
 - busco_env will have busco (assembly and annotation QC), set up with `conda create -n busco_env -c conda-forge -c bioconda busco=6.1.0`
 - psauron_env will have psauron (another form of annotation QC), set up with `conda create -n psauron_env -c conda-forge -c bioconda psauron=1.1.3`
