@@ -34,6 +34,9 @@ analyses/busco/*
 !analyses/fastqc/
 analyses/fastqc/*
 
+!analyses/multiqc/
+analyses/multiqc/*
+
 !analyses/psauron/
 analyses/psauron/*
 
